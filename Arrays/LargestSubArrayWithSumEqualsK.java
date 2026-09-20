@@ -5,6 +5,7 @@ time-complexity:
 space : O(n)
 time : O(n)
 best technique
+img reference : https://github.com/Swastikbarn24/leetcode_solutions/blob/main/Pictures/WIN_20260920_16_54_23_Pro.jpg
 */
 
 public static int subArraySum(int nums[], int k) {
