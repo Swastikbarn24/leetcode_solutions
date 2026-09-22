@@ -1,10 +1,14 @@
 /*
-Used hashmap
+url : https://leetcode.com/problems/subarray-sum-equals-k/
 label-yellow
-time-complexity:
-space : O(n)
-time : O(n)
-best technique
+// Approach:
+// Use prefix sum + HashMap.
+// If currentSum - k exists, a subarray with sum k ends here.
+// Store the frequency of each prefix sum to handle duplicates.
+//
+// Time: O(n)
+// Space: O(n)
+if elements are non -ve then best technique is use sliding window remember that
 img reference : https://github.com/Swastikbarn24/leetcode_solutions/blob/main/Pictures/WIN_20260920_16_54_23_Pro.jpg
 if elements are non -ve then best technique is use sliding window remember that
 */
