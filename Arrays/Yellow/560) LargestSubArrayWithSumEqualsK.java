@@ -4,7 +4,7 @@ label-yellow
 // Approach:
 // Use prefix sum + HashMap.
 // If currentSum - k exists, a subarray with sum k ends here.
-// Store the frequency of each prefix sum to handle duplicates.
+// Here frequency is not managed so that no duplicates sum will be there because we are having concern of first occurence of the sum as it can give longest subarray
 //
 // Time: O(n)
 // Space: O(n)
