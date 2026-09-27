@@ -19,14 +19,15 @@ public static int subArraySum(int nums[], int k) {
         int sum = 0, i, maxSize = 0;
         for (i = 0; i < nums.length; i++) {
             sum += nums[i];
+            int diff = sum - k;// diff here means as sum is sum till ith term,rem is idx till where sum=sum-k
+//checking of diff is done first and then current sum is added to map => remember
+            if (map.containsKey(diff)) {
+                if (maxSize < i - map.get(diff)) {
+                    maxSize = i - map.get(diff);
+                }
+            }
             if (!map.containsKey(sum)) {
                 map.put(sum, i);
-            }
-            int rem = sum - k;// rem here means as sum is sum till ith term,rem is idx till where sum=sum-k
-            if (map.containsKey(rem)) {
-                if (maxSize < i - map.get(rem)) {
-                    maxSize = i - map.get(rem);
-                }
             }
         }
         return maxSize;
