@@ -9,7 +9,7 @@ brute force : 1)find all permutation
 
 optimal soln : 1)find the pivot point means find that element where prev element is lesser than current.let that idx be i.
                 2)no pivot then simply reverse the array
-                3)now find the idx of element which is just greater than i-1 element in left side of i-1 and swap them
+                3)now find the idx of element which is just greater than i-1 element in right side of i-1 and swap them
                 4)As right side of the i-1 is still sorted in descending order,to make them smallest combination we need to reverse that particular area. therefore we got next permutation
                 
 */
