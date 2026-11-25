@@ -7,8 +7,8 @@ class Solution {
         int hi=0,lo=Integer.MIN_VALUE;
         for(int w:weights)
         {
-            hi+=w;
-            lo=Math.max(lo,w);
+            hi+=w;//hi should be sum of all weight bcos that will give min no. of days
+            lo=Math.max(lo,w);//lo will max of weight bcos we need to take to ship all cargo n but if suppose we chose lo as min weight then other prod will not be get shipped
         }
         int ans=0;
         while(lo<=hi)
