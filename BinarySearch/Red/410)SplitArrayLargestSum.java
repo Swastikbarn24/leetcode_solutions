@@ -31,14 +31,10 @@ One helper() call	O(N)
 Binary search iterations	O(log(S - M + 1))
 
 Overall Time Complexity:
-\[
-\boxed{O(N \times \log(S-M+1))}
-\]
+O(N \times \log(S-M+1))
 
 Space Complexity:
-\[
-\boxed{O(1)}
-\]
+O(1)
 
 Only constant extra variables are used.
 
