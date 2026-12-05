@@ -1,6 +1,6 @@
 /*
 url = https://leetcode.com/problems/3sum/
-
+**Boye's Moore Algo
 1. Sort the array.
 2. Skip duplicate fixed 
 3. Fix one element `nums[i]`.
