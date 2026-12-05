@@ -1,5 +1,5 @@
 /*
-url : https://leetcode.com/problems/subarray-sum-equals-k/
+url : vip question see chatgpt
 label-yellow
 // Approach:
 // Use prefix sum + HashMap.
