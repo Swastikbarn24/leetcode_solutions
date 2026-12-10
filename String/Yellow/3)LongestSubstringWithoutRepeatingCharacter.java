@@ -1,37 +1,53 @@
 /*
 url : https://leetcode.com/problems/longest-substring-without-repeating-characters/
 
-Approach & Thinking Process:
-- Core Idea: Maintain a sliding window [left, right] that always contains unique characters, while using a HashMap (lastIndex) to store the most recent index of each seen character.
+### Approach
+* Maintain a sliding window `[left, i]` over `s` containing only distinct characters.
+* Use a `256`-element `int` array (`idxAr`) to store `lastSeenIndex + 1` for each character, allowing `0` to represent an unseen character without calling `Arrays.fill`.
+* As `i` moves right, compute `prevIdx = idxAr[idx] - 1`. If `prevIdx >= left`, a duplicate exists inside the current window, so update `ans` with `i - left` and jump `left` to `prevIdx + 1`.
+* Update `idxAr[idx] = i + 1` on every step, and take one final `Math.max(ans, i - left)` after the loop for the trailing window.
 
-- Shrinking / Jumping the Window: As right advances, check if ch already exists in lastIndex at or after left (lastIndex.get(ch) >= left). If so, ch is a duplicate inside the active window, so jump left to lastIndex.get(ch) + 1 to exclude the previous occurrence. Ignoring indices less 
-than left prevents left from moving backward on stale duplicates.
+### Thinking Process & Notes
+* Using a primitive `int[256]` avoids `HashMap` autoboxing (`char` to `Character` and `Integer` to `int`) and repeated hash lookups, while fixing the `128` limit so extended ASCII characters (`128..255`) do not throw `ArrayIndexOutOfBoundsException` (characters with code at least `256` still need a larger array such as `65536` or a `Map`).
+* Storing `i + 1` eliminates a separate `O(256)` initialization loop and keeps `prevIdx >= left` straightforward.
+* Updating `ans` before moving `left` captures the exact length `i - left` of the valid window right before the duplicate conflict, and the post-loop check handles windows that reach the end without triggering a duplicate jump.
 
-- Updating State & Answer: Store right as the latest index for ch in lastIndex, then update ans with the current window length (right - left + 1).
-
-Complexity:
-- Time Complexity: O(n), where n is s.length(). The loop visits each character once, and HashMap operations take O(1) average time.
-- Space Complexity: O(min(n, Σ)), where Σ is the character set size, to store character-to-index entries in lastIndex.
+### Complexity
+* **Time Complexity:** `O(n)`, where `n` is `s.length()`. `i` advances from `0` to `len` once, and `left` only moves forward (`prevIdx + 1 >= left`), never backward.
+* **Space Complexity:** `O(1)` auxiliary space because `idxAr` uses a fixed `256` integers regardless of input length `n`.
 */
 
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        int left = 0, len = s.length(); // left: start of current unique window; len: length of input string
-        int ans = 0; // Tracks maximum length of a substring with unique characters
-        Map<Character, Integer> lastIndex = new HashMap<>(); // Maps each seen character to its most recent index
-
-        for (int right = 0; right < len; right++) { // Expand window right boundary one character at a time
-            char ch = s.charAt(right);
-
-            // Advance left past prior occurrence only if it lies inside the active window [left, right - 1]
-            if (lastIndex.containsKey(ch) && lastIndex.get(ch) >= left) {
-                left = lastIndex.get(ch) + 1;
-            }
-
-            lastIndex.put(ch, right); // Update latest index of ch (covers both new and previously seen chars)
-            ans = Math.max(ans, right - left + 1); // Update max length using current valid window [left, right]
+        int len = s.length();
+        // Strings of length 0 or 1 already have all unique characters.
+        if (len < 2) {
+            return len;
         }
 
+        int left = 0; // Left boundary of the current unique-character window.
+        int i = 0; // Right pointer scanning forward through the string.
+        // Stores (lastSeenIndex + 1) so 0 cleanly means "not seen yet" without an extra fill pass.
+        int[] idxAr = new int[256];
+        int ans = Integer.MIN_VALUE; // Updated at least once since len >= 2 guarantees loop execution.
+
+        while (i < len) {
+            int idx = s.charAt(i);
+            int prevIdx = idxAr[idx] - 1; // -1 if unseen, otherwise the last index where s.charAt(i) appeared.
+
+            // If the previous occurrence lies inside the active window [left, i - 1],
+            // record the valid substring length ending at i - 1 and advance left past prevIdx.
+            if (prevIdx >= left) {
+                ans = Math.max(ans, i - left);
+                left = prevIdx + 1;
+            }
+
+            idxAr[idx] = i + 1; // Record 1-based position of current character.
+            i++;
+        }
+
+        // Account for the final window [left, len - 1] when the loop ends.
+        ans = Math.max(ans, i - left);
         return ans;
     }
 }
